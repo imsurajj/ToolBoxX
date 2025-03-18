@@ -1,103 +1,200 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { ToolsHeader } from "@/components/dashboard/ToolsHeader";
+import { 
+  FileArchive, 
+  FileCog, 
+  Layers,
+  ArrowRight
+} from "lucide-react";
+
+type ToolCategory = "convert" | "compress" | "batch";
+
+interface Tool {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  href: string;
+  category: ToolCategory;
+}
+
+export default function HomePage() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<ToolCategory | "all">("all");
+  const [animatedCards, setAnimatedCards] = useState<Set<string>>(new Set());
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  const tools: Tool[] = [
+    {
+      id: "pdf-to-image",
+      title: "PDF to Image",
+      description: "Convert PDF documents to JPG or PNG images",
+      icon: <div className="rounded-full bg-blue-100 p-3 dark:bg-blue-900"><FileCog className="h-6 w-6 text-blue-500" /></div>,
+      href: "/tools/converter?type=pdf-to-image",
+      category: "convert"
+    },
+    {
+      id: "image-to-pdf",
+      title: "Image to PDF",
+      description: "Convert images to PDF documents",
+      icon: <div className="rounded-full bg-red-100 p-3 dark:bg-red-900"><FileCog className="h-6 w-6 text-red-500" /></div>,
+      href: "/tools/converter?type=image-to-pdf",
+      category: "convert"
+    },
+    {
+      id: "compress-files",
+      title: "Compress Files",
+      description: "Reduce file size while maintaining quality",
+      icon: <div className="rounded-full bg-yellow-100 p-3 dark:bg-yellow-900"><FileArchive className="h-6 w-6 text-yellow-500" /></div>,
+      href: "/tools/compressor",
+      category: "compress"
+    },
+    {
+      id: "audio-converter",
+      title: "Audio Converter",
+      description: "Convert audio files to MP3 format",
+      icon: <div className="rounded-full bg-green-100 p-3 dark:bg-green-900"><FileCog className="h-6 w-6 text-green-500" /></div>,
+      href: "/tools/converter?type=audio-to-mp3",
+      category: "convert"
+    },
+    {
+      id: "video-converter",
+      title: "Video Converter",
+      description: "Convert video files to MP4 format",
+      icon: <div className="rounded-full bg-purple-100 p-3 dark:bg-purple-900"><FileCog className="h-6 w-6 text-purple-500" /></div>,
+      href: "/tools/converter?type=video-to-mp4",
+      category: "convert"
+    },
+    {
+      id: "batch-rename",
+      title: "Batch Rename",
+      description: "Rename multiple files at once with patterns",
+      icon: <div className="rounded-full bg-indigo-100 p-3 dark:bg-indigo-900"><Layers className="h-6 w-6 text-indigo-500" /></div>,
+      href: "/tools/batch?action=rename",
+      category: "batch"
+    },
+    {
+      id: "batch-resize",
+      title: "Batch Resize",
+      description: "Resize multiple images at once",
+      icon: <div className="rounded-full bg-teal-100 p-3 dark:bg-teal-900"><Layers className="h-6 w-6 text-teal-500" /></div>,
+      href: "/tools/batch?action=resize",
+      category: "batch"
+    },
+    {
+      id: "merge-pdfs",
+      title: "Merge PDFs",
+      description: "Combine multiple PDF files into one document",
+      icon: <div className="rounded-full bg-orange-100 p-3 dark:bg-orange-900"><FileCog className="h-6 w-6 text-orange-500" /></div>,
+      href: "/tools/converter?type=merge-pdfs",
+      category: "convert"
+    },
+    {
+      id: "extract-pdf-pages",
+      title: "Extract PDF Pages",
+      description: "Extract specific pages from PDF documents",
+      icon: <div className="rounded-full bg-cyan-100 p-3 dark:bg-cyan-900"><FileCog className="h-6 w-6 text-cyan-500" /></div>,
+      href: "/tools/converter?type=extract-pdf-pages",
+      category: "convert"
+    }
+  ];
+
+  // Handle search query changes from ToolsHeader
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+  };
+
+  // Handle category filter changes from ToolsHeader
+  const handleCategoryChange = (category: "all" | ToolCategory) => {
+    setActiveCategory(category);
+  };
+
+  // Filter tools based on search query and active category
+  const filteredTools = tools.filter(tool => {
+    const matchesSearch = 
+      searchQuery === "" || 
+      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      tool.description.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = 
+      activeCategory === "all" || 
+      tool.category === activeCategory;
+    
+    return matchesSearch && matchesCategory;
+  });
+
+  // Set up intersection observer for scroll animations
+  useEffect(() => {
+    if (!cardsRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('data-id');
+            if (id) {
+              setAnimatedCards((prev) => new Set([...prev, id]));
+            }
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1,
+      }
+    );
+
+    const cardElements = cardsRef.current.querySelectorAll('.tool-card');
+    cardElements.forEach((card) => observer.observe(card));
+
+    return () => {
+      cardElements.forEach((card) => observer.unobserve(card));
+    };
+  }, [filteredTools]);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      <ToolsHeader 
+        title="File Management Tools" 
+        description="Transform, optimize, and organize your files with our powerful suite of tools"
+        onSearch={handleSearch}
+        onCategoryChange={handleCategoryChange}
+        searchQuery={searchQuery}
+        activeCategory={activeCategory}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      <div ref={cardsRef} className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredTools.map((tool, index) => (
+          <Link 
+            key={tool.id}
+            href={tool.href}
+            data-id={tool.id}
+            className={`tool-card group flex flex-col rounded-lg border bg-card p-6 shadow-sm transition-all hover:shadow-md hover:border-primary
+              ${animatedCards.has(tool.id) ? 'animate-in' : 'opacity-0 translate-y-8'}
+            `}
+            style={{
+              animationDelay: `${index * 100}ms`,
+              animationDuration: '600ms',
+              animationFillMode: 'forwards',
+              animationTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <div className="mb-4">
+              {tool.icon}
+            </div>
+            <h3 className="mb-2 text-lg font-medium group-hover:text-primary">{tool.title}</h3>
+            <p className="mb-4 text-sm text-muted-foreground">{tool.description}</p>
+            <div className="mt-auto flex items-center text-sm font-medium text-primary">
+              <span>Use tool</span>
+              <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
