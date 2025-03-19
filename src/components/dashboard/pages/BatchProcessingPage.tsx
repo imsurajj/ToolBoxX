@@ -22,8 +22,12 @@ interface BatchActionOption {
   supportedFormats: string[];
 }
 
-export function BatchProcessingPage() {
-  const [selectedAction, setSelectedAction] = useState<BatchAction | null>(null);
+interface BatchProcessingPageProps {
+  defaultAction?: BatchAction;
+}
+
+export function BatchProcessingPage({ defaultAction }: BatchProcessingPageProps) {
+  const [selectedAction, setSelectedAction] = useState<BatchAction | null>(defaultAction || null);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingComplete, setProcessingComplete] = useState(false);

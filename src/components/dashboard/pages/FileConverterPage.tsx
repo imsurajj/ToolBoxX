@@ -34,8 +34,12 @@ interface ConversionOption {
   outputFormat: string;
 }
 
-export function FileConverterPage() {
-  const [selectedConversion, setSelectedConversion] = useState<ConversionType | null>(null);
+interface FileConverterPageProps {
+  defaultConversion?: ConversionType;
+}
+
+export function FileConverterPage({ defaultConversion }: FileConverterPageProps) {
+  const [selectedConversion, setSelectedConversion] = useState<ConversionType | null>(defaultConversion || null);
   // const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [conversionComplete, setConversionComplete] = useState(false);
@@ -168,25 +172,45 @@ export function FileConverterPage() {
 
       {/* Conversion process steps */}
       <div className="relative">
-        <div className="absolute left-0 top-1/2 w-full -translate-y-1/2 border-t border-border"></div>
+        <div className="absolute left-0 top-1/2 w-full -translate-y-1/2 border-t-2 border-muted"></div>
+        <div 
+          className="absolute left-0 top-1/2 -translate-y-1/2 border-t-2 border-primary transition-all duration-300"
+          style={{
+            width: selectedConversion && uploadedFiles.length && !isConverting && !conversionComplete 
+              ? '66%' 
+              : selectedConversion && !uploadedFiles.length 
+              ? '33%'
+              : conversionComplete
+              ? '100%'
+              : '0%'
+          }}
+        ></div>
         <ol className="relative z-10 flex justify-between">
-          <li className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-            !selectedConversion ? 'bg-primary text-primary-foreground' : 'bg-background'
+          <li className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+            !selectedConversion || selectedConversion 
+              ? 'border-primary bg-primary text-primary-foreground' 
+              : 'border-muted bg-background'
           }`}>
             1
           </li>
-          <li className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-            selectedConversion && !uploadedFiles.length ? 'bg-primary text-primary-foreground' : 'bg-background'
+          <li className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+            (selectedConversion && !uploadedFiles.length) || (selectedConversion && uploadedFiles.length) || conversionComplete
+              ? 'border-primary bg-primary text-primary-foreground' 
+              : 'border-muted bg-background'
           }`}>
             2
           </li>
-          <li className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-            selectedConversion && uploadedFiles.length && !isConverting && !conversionComplete ? 'bg-primary text-primary-foreground' : 'bg-background'
+          <li className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+            (selectedConversion && uploadedFiles.length && !isConverting && !conversionComplete) || conversionComplete
+              ? 'border-primary bg-primary text-primary-foreground' 
+              : 'border-muted bg-background'
           }`}>
             3
           </li>
-          <li className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-            conversionComplete ? 'bg-primary text-primary-foreground' : 'bg-background'
+          <li className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+            conversionComplete 
+              ? 'border-primary bg-primary text-primary-foreground' 
+              : 'border-muted bg-background'
           }`}>
             4
           </li>

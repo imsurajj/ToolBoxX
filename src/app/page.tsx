@@ -33,7 +33,7 @@ export default function HomePage() {
       title: "PDF to Image",
       description: "Convert PDF documents to JPG or PNG images",
       icon: <div className="rounded-full bg-blue-100 p-3 dark:bg-blue-900"><FileCog className="h-6 w-6 text-blue-500" /></div>,
-      href: "/tools/converter?type=pdf-to-image",
+      href: "/tools/pdf-to-image",
       category: "convert"
     },
     {
@@ -41,7 +41,7 @@ export default function HomePage() {
       title: "Image to PDF",
       description: "Convert images to PDF documents",
       icon: <div className="rounded-full bg-red-100 p-3 dark:bg-red-900"><FileCog className="h-6 w-6 text-red-500" /></div>,
-      href: "/tools/converter?type=image-to-pdf",
+      href: "/tools/image-to-pdf",
       category: "convert"
     },
     {
@@ -49,7 +49,7 @@ export default function HomePage() {
       title: "Compress Files",
       description: "Reduce file size while maintaining quality",
       icon: <div className="rounded-full bg-yellow-100 p-3 dark:bg-yellow-900"><FileArchive className="h-6 w-6 text-yellow-500" /></div>,
-      href: "/tools/compressor",
+      href: "/tools/compress",
       category: "compress"
     },
     {
@@ -57,7 +57,7 @@ export default function HomePage() {
       title: "Audio Converter",
       description: "Convert audio files to MP3 format",
       icon: <div className="rounded-full bg-green-100 p-3 dark:bg-green-900"><FileCog className="h-6 w-6 text-green-500" /></div>,
-      href: "/tools/converter?type=audio-to-mp3",
+      href: "/tools/audio-converter",
       category: "convert"
     },
     {
@@ -65,7 +65,7 @@ export default function HomePage() {
       title: "Video Converter",
       description: "Convert video files to MP4 format",
       icon: <div className="rounded-full bg-purple-100 p-3 dark:bg-purple-900"><FileCog className="h-6 w-6 text-purple-500" /></div>,
-      href: "/tools/converter?type=video-to-mp4",
+      href: "/tools/video-converter",
       category: "convert"
     },
     {
@@ -73,7 +73,7 @@ export default function HomePage() {
       title: "Batch Rename",
       description: "Rename multiple files at once with patterns",
       icon: <div className="rounded-full bg-indigo-100 p-3 dark:bg-indigo-900"><Layers className="h-6 w-6 text-indigo-500" /></div>,
-      href: "/tools/batch?action=rename",
+      href: "/tools/batch-rename",
       category: "batch"
     },
     {
@@ -81,7 +81,7 @@ export default function HomePage() {
       title: "Batch Resize",
       description: "Resize multiple images at once",
       icon: <div className="rounded-full bg-teal-100 p-3 dark:bg-teal-900"><Layers className="h-6 w-6 text-teal-500" /></div>,
-      href: "/tools/batch?action=resize",
+      href: "/tools/batch-resize",
       category: "batch"
     },
     {
@@ -89,7 +89,7 @@ export default function HomePage() {
       title: "Merge PDFs",
       description: "Combine multiple PDF files into one document",
       icon: <div className="rounded-full bg-orange-100 p-3 dark:bg-orange-900"><FileCog className="h-6 w-6 text-orange-500" /></div>,
-      href: "/tools/converter?type=merge-pdfs",
+      href: "/tools/merge-pdfs",
       category: "convert"
     },
     {
@@ -97,7 +97,7 @@ export default function HomePage() {
       title: "Extract PDF Pages",
       description: "Extract specific pages from PDF documents",
       icon: <div className="rounded-full bg-cyan-100 p-3 dark:bg-cyan-900"><FileCog className="h-6 w-6 text-cyan-500" /></div>,
-      href: "/tools/converter?type=extract-pdf-pages",
+      href: "/tools/extract-pdf",
       category: "convert"
     }
   ];
