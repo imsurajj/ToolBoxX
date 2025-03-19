@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useFiles } from "@/lib/context/FileContext";
 import { 
   FileText, 
   FileImage, 
@@ -36,12 +35,12 @@ interface ConversionOption {
 }
 
 export function FileConverterPage() {
-  const { files } = useFiles();
   const [selectedConversion, setSelectedConversion] = useState<ConversionType | null>(null);
-  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+  // const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [conversionComplete, setConversionComplete] = useState(false);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+  // const [selectedFormat, setSelectedFormat] = useState<string>("");
 
   // Conversion options
   const conversionOptions: ConversionOption[] = [

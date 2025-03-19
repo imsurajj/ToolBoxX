@@ -8,6 +8,7 @@ export interface FileItem {
   type: string;
   size: number;
   lastModified: Date;
+  uploadDate: string | number | Date;
   url: string;
   file?: File; // Original file object
 }
@@ -66,6 +67,7 @@ export function FileProvider({ children }: { children: ReactNode }) {
         type: getFileType(file),
         size: file.size,
         lastModified: new Date(file.lastModified),
+        uploadDate: new Date(file.lastModified),
         url,
         file,
       };
@@ -109,7 +111,11 @@ export function FileProvider({ children }: { children: ReactNode }) {
         }
       });
     };
-  }, []);
+  }, [files]);
+
+  useEffect(() => {
+    localStorage.setItem('files', JSON.stringify(files));
+  }, [files]);
 
   return (
     <FileContext.Provider value={{ files, addFiles, deleteFile, clearFiles }}>

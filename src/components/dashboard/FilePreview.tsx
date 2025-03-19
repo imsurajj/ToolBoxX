@@ -1,6 +1,7 @@
 "use client";
 
 import { FileText, File, Image as ImageIcon, Video, Music } from "lucide-react";
+import Image from 'next/image';
 
 interface FilePreviewProps {
   file: {
@@ -23,11 +24,13 @@ export default function FilePreview({ file }: FilePreviewProps) {
     // Image preview
     if (file.type === "image" || ["jpg", "jpeg", "png", "gif", "webp", "svg"].includes(extension)) {
       return (
-        <div className="flex justify-center">
-          <img 
-            src={file.url} 
-            alt={file.name} 
-            className="max-w-full max-h-[60vh] object-contain rounded-md"
+        <div className="flex items-center justify-center h-full">
+          <Image
+            src={file.url}
+            alt={file.name}
+            width={800}
+            height={600}
+            className="max-h-[70vh] w-auto object-contain"
           />
         </div>
       );

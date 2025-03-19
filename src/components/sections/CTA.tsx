@@ -82,7 +82,7 @@ const CTA = () => {
               ) : (
                 <div className="bg-background/50 backdrop-blur-sm rounded-full p-4 flex items-center justify-center gap-2 text-primary">
                   <Check className="w-5 h-5" />
-                  <span>Thank you for your interest! We'll be in touch soon.</span>
+                  <span>Thank you for your interest! We will be in touch soon.</span>
                 </div>
               )}
             </div>

@@ -5,8 +5,10 @@ import { FileText, MoreVertical, Download, Trash2, Eye, X } from "lucide-react";
 import { useFiles } from "@/lib/context/FileContext";
 import FilePreview from "@/components/dashboard/FilePreview";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { PageWrapper } from "@/components/shared/PageWrapper";
 
-export default function DocumentsPage() {
+export function DocumentsPage() {
   const { files, deleteFile } = useFiles();
   const documentFiles = files.filter(file => file.type === "document");
   const [selectedFile, setSelectedFile] = useState<typeof files[0] | null>(null);
@@ -63,16 +65,11 @@ export default function DocumentsPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Documents</h1>
-          <p className="text-muted-foreground">
-            Manage and organize your document files.
-          </p>
-        </div>
-      </div>
-      
+    <PageWrapper>
+      <PageHeader
+        title="Documents"
+        description="Manage and organize your document files"
+      />
       <div className="mt-8">
         {documentFiles.length > 0 ? (
           <div className="bg-card rounded-lg border shadow-sm">
@@ -189,6 +186,6 @@ export default function DocumentsPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageWrapper>
   );
 } 

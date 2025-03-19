@@ -5,8 +5,10 @@ import { Music, MoreVertical, Download, Trash2, Eye, X } from "lucide-react";
 import { useFiles } from "@/lib/context/FileContext";
 import FilePreview from "@/components/dashboard/FilePreview";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { PageWrapper } from "@/components/shared/PageWrapper";
 
-export default function AudioPage() {
+export function AudioPage() {
   const { files, deleteFile } = useFiles();
   const audioFiles = files.filter(file => file.type === "audio");
   const [selectedFile, setSelectedFile] = useState<typeof files[0] | null>(null);
@@ -76,16 +78,11 @@ export default function AudioPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Audio</h1>
-          <p className="text-muted-foreground">
-            Manage and organize your audio files.
-          </p>
-        </div>
-      </div>
-      
+    <PageWrapper>
+      <PageHeader
+        title="Audio Files"
+        description="Manage and process your audio files"
+      />
       <div className="mt-8">
         {audioFiles.length > 0 ? (
           <div className="bg-card rounded-lg border shadow-sm">
@@ -219,6 +216,6 @@ export default function AudioPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageWrapper>
   );
 } 

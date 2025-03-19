@@ -1,19 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useFiles } from "@/lib/context/FileContext";
+import { FileArchive, Upload, Download, Check, RefreshCw } from "lucide-react";
 import { 
-  FileArchive,
-  Upload,
-  Download,
-  Check,
-  RefreshCw,
   Settings,
   Zap
 } from "lucide-react";
 
 export function FileCompressorPage() {
-  const { files } = useFiles();
+  // const { files } = useFiles();
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isCompressing, setIsCompressing] = useState(false);
   const [compressionComplete, setCompressionComplete] = useState(false);

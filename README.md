@@ -1,219 +1,120 @@
-# Multi-Tool Utility App 🛠️
+# File Manager Pro
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![React](https://img.shields.io/badge/React-18.2.0-blue.svg)](https://reactjs.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-18.x-green.svg)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
+A modern, feature-rich file management application built with Next.js and TypeScript. This application provides a comprehensive suite of file management tools including file conversion, batch processing, and organization features.
 
-## 📋 Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
-- [Support](#support)
+## 🌟 Features
 
-## Overview 🌟
-A powerful, all-in-one utility platform that combines multiple tools into a single, user-friendly web application. Built with modern technologies and best practices, this app provides a seamless experience for users looking to handle various digital tasks efficiently.
+### File Management
+- 📁 Organize files by type (Documents, Images, Audio, Video)
+- 🔍 Quick search and filter capabilities
+- 📊 File statistics and usage analytics
+- 🗑️ Easy file deletion and management
 
-## Features 🚀
+### File Conversion
+- 📄 PDF to Image conversion
+- 🖼️ Image to PDF conversion
+- 🎵 Audio format conversion (WAV, OGG, FLAC to MP3)
+- 🎥 Video format conversion (AVI, MOV, WMV to MP4)
+- 📦 File compression with quality options
 
-### 🔐 User Management & Authentication
-- **Multi-Provider Authentication**
-  - Email/Password
-  - Google OAuth
-  - GitHub OAuth
-  - Guest Access (Limited)
-- **User Dashboard**
-  - Activity History
-  - Saved Files
-  - Tool Usage Statistics
-- **Subscription Tiers**
-  - Free Tier
-  - Premium Features
-  - Enterprise Options
+### Batch Processing
+- ✨ Batch rename files with patterns
+- 🔄 Convert multiple files simultaneously
+- 📏 Batch resize images
+- 🗜️ Bulk file compression
+- 💧 Add watermarks to multiple images
 
-### 📁 File Conversion Tools
-- **Document Conversion**
-  - PDF ↔️ DOCX, PPTX, JPG
-  - EPUB, TXT, RTF
-- **Media Conversion**
-  - Image: PNG, JPG, WEBP, BMP, SVG
-  - Video: MP4, AVI, MKV, MOV, WEBM
-  - Audio: MP3, WAV, AAC, FLAC, OGG
-- **Code Formatting**
-  - JSON, XML, CSV, YAML
-  - Markdown, HTML, CSS
+### Additional Features
+- 🌓 Dark/Light mode support
+- 📱 Responsive design for all devices
+- ⚡ Fast and efficient processing
+- 🔒 Secure file handling
+- 💾 Local storage persistence
 
-### 🔗 URL & Link Management
-- **URL Shortener**
-  - Custom Short Links
-  - Random Short Links
-  - Link Analytics
-- **QR Code Tools**
-  - Generator (Text, URL, Contact)
-  - Scanner
-  - Custom Styling
-- **Link Management**
-  - Link Expander
-  - Link Validator
-  - Link Archive
-
-### 📝 Text & Document Utilities
-- **Text Processing**
-  - Text to Speech (TTS)
-  - Speech to Text (STT)
-  - Text Summarizer
-- **AI Tools**
-  - Content Generator
-  - Paraphraser
-  - Article Writer
-- **Document Analysis**
-  - OCR Scanner
-  - Plagiarism Checker
-  - Grammar Checker
-
-### 🖼️ Image & Video Tools
-- **Image Processing**
-  - Resizer & Compressor
-  - Background Remover
-  - Meme Generator
-- **Video Tools**
-  - Trimmer & Merger
-  - GIF Maker
-  - Format Converter
-
-### 💻 Developer Tools
-- **Code Tools**
-  - JSON Formatter
-  - Base64 Converter
-  - Hash Generator
-- **Network Tools**
-  - IP Lookup
-  - WHOIS Checker
-  - Regex Tester
-
-### 🔒 Security Tools
-- **Password Management**
-  - Generator
-  - Manager
-  - Strength Checker
-- **Encryption**
-  - File Encryption
-  - Secure Notes
-  - File Shredder
-
-### 📊 Productivity Tools
-- **Converters**
-  - Unit Converter
-  - Currency Converter
-  - Time Zone Converter
-- **Calculators**
-  - BMI Calculator
-  - Age Calculator
-  - Scientific Calculator
-
-## Tech Stack 🛠️
-
-### Frontend
-- **Framework:** React.js 18
-- **State Management:** Zustand
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **PWA:** Workbox
-- **TypeScript:** Yes
-
-### Backend
-- **Runtime:** Node.js
-- **Framework:** Express.js
-- **Database:** PostgreSQL
-- **ORM:** Prisma
-- **Authentication:** Firebase Auth
-- **Real-time:** Socket.io
-
-### Infrastructure
-- **File Storage:** Cloudinary
-- **Caching:** Redis
-- **CI/CD:** GitHub Actions
-- **Monitoring:** Sentry
-- **Analytics:** LogRocket
-
-## Getting Started 🚀
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js 18.x or higher
-- npm 9.x or higher
-- PostgreSQL 14.x or higher
-- Redis 6.x or higher
+- Yarn or npm package manager
 
 ### Installation
 
-1. Clone the repository
+1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/multi-tool-utility.git
-cd multi-tool-utility
+git clone https://github.com/imsurajj/ToolBoxX
+cd file-manager
 ```
 
-2. Install dependencies
+2. Install dependencies:
 ```bash
-# Install frontend dependencies
-cd frontend
-npm install
-
-# Install backend dependencies
-cd ../backend
+yarn install
+# or
 npm install
 ```
 
-3. Set up environment variables
+3. Run the development server:
 ```bash
-# Frontend (.env)
-VITE_API_URL=http://localhost:3000
-VITE_FIREBASE_CONFIG=your_firebase_config
-
-# Backend (.env)
-DATABASE_URL=your_database_url
-REDIS_URL=your_redis_url
-JWT_SECRET=your_jwt_secret
-```
-
-4. Start the development servers
-```bash
-# Start frontend
-cd frontend
-npm run dev
-
-# Start backend
-cd backend
+yarn dev
+# or
 npm run dev
 ```
 
-## Usage 💡
-1. Visit `http://localhost:5173` in your browser
-2. Create an account or use guest access
-3. Navigate to your desired tool
-4. Follow the tool-specific instructions
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Contributing 🤝
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+## 🛠️ Built With
 
-1. Fork the repository
+- [Next.js 14](https://nextjs.org/) - The React framework for production
+- [TypeScript](https://www.typescriptlang.org/) - For type safety
+- [Tailwind CSS](https://tailwindcss.com/) - For styling
+- [Lucide Icons](https://lucide.dev/) - For beautiful icons
+- [React Context](https://react.dev/reference/react/useContext) - For state management
+
+## 📖 Usage
+
+### File Upload
+1. Navigate to the upload section
+2. Drag and drop files or click to browse
+3. Select the files you want to upload
+4. Files will be automatically categorized
+
+### File Conversion
+1. Go to the converter section
+2. Choose your desired conversion type
+3. Upload the file(s) you want to convert
+4. Configure conversion settings
+5. Click "Start Conversion"
+6. Download the converted file(s)
+
+### Batch Processing
+1. Access the batch processing section
+2. Select the operation type (rename, resize, etc.)
+3. Upload multiple files
+4. Configure batch settings
+5. Start processing
+6. Download processed files
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the project
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## License 📄
+## 📝 License
+
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Support 💬
-- Documentation: [Wiki](https://github.com/yourusername/multi-tool-utility/wiki)
-- Issues: [GitHub Issues](https://github.com/yourusername/multi-tool-utility/issues)
-- Email: support@example.com
+## 🙏 Acknowledgments
 
----
+- Thanks to all contributors who have helped shape this project
+- Special thanks to the Next.js and React communities
+- Inspired by modern file management needs
 
-Made with ❤️ by [Your Name/Organization]
+## 📧 Contact
+
+Your Name - [@yourtwitter](https://twitter.com/yourtwitter)
+
+Project Link: [https://github.com/yourusername/file-manager](https://github.com/yourusername/file-manager)

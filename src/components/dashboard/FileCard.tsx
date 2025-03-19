@@ -13,8 +13,7 @@ import {
   Download, 
   Trash2, 
   Eye,
-  Check,
-  CheckCircle2
+  Check
 } from "lucide-react";
 import Image from "next/image";
 

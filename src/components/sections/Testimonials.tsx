@@ -102,7 +102,7 @@ const Testimonials = () => {
 
               {/* Content */}
               <p className="text-muted-foreground mb-6">
-                "{testimonial.content}"
+                &ldquo;{testimonial.content}&rdquo;
               </p>
 
               {/* Author */}

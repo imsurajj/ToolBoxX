@@ -54,7 +54,7 @@ export default function RequestFeaturePage() {
       >
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Request a Feature</h1>
         <p className="mt-3 text-muted-foreground">
-          Have an idea for a new feature? Let us know and we'll consider adding it!
+          We&apos;re always looking to improve. Have an idea for a new feature? Let us know and we&apos;ll consider adding it!
         </p>
         <div className="mt-6 flex justify-center">
           <div 
@@ -80,7 +80,7 @@ export default function RequestFeaturePage() {
               </svg>
             </div>
             <h2 className="text-2xl font-bold">Thank You!</h2>
-            <p className="text-muted-foreground">Your feature request has been submitted successfully. We'll review it soon!</p>
+            <p className="text-muted-foreground">We&apos;ll review your suggestion and get back to you soon!</p>
             <button
               onClick={handleBackToHome}
               className="mt-4 inline-flex items-center rounded-md border border-primary bg-transparent px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
@@ -105,7 +105,7 @@ export default function RequestFeaturePage() {
               <div className="ml-3">
                 <h3 className="text-sm font-medium text-amber-800 dark:text-amber-300">Before submitting</h3>
                 <div className="mt-2 text-sm text-amber-700 dark:text-amber-400">
-                  <p>Please check if the feature you're requesting already exists in our application to avoid duplicate requests.</p>
+                  <p>Please check if the feature you&apos;re requesting already exists in our application to avoid duplicate requests.</p>
                 </div>
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function RequestFeaturePage() {
                   value={featureDescription}
                   onChange={(e) => setFeatureDescription(e.target.value)}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-[150px] transition-all duration-300"
-                  placeholder="Describe the feature you'd like to see..."
+                  placeholder="Describe the feature you&apos;d like to see..."
                   required
                 />
               </div>

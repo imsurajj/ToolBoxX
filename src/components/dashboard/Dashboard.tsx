@@ -8,12 +8,11 @@ import { StatsCard } from "./StatsCard";
 import { 
   HardDrive, 
   FileText, 
-  FileImage, 
-  FileVideo, 
-  FileAudio, 
+  Image as ImageIcon, 
+  Music, 
+  Video,
   Filter, 
   FileArchive,
-  FileType2,
   FileCog,
   Download,
   RefreshCw
@@ -82,7 +81,14 @@ export function Dashboard() {
   });
 
   // Sort files by upload date (newest first)
-  const sortedFiles = [...filteredFiles].sort((a, b) => 
+  const sortedFiles = [...filteredFiles].map(file => ({
+    ...file,
+    uploadDate: typeof file.uploadDate === 'string' 
+      ? file.uploadDate 
+      : file.uploadDate instanceof Date 
+        ? file.uploadDate.toISOString()
+        : new Date(file.uploadDate).toISOString()
+  })).sort((a, b) => 
     new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime()
   );
 
@@ -136,13 +142,13 @@ export function Dashboard() {
         <StatsCard 
           title="Images" 
           value={imageCount.toString()} 
-          icon={<FileImage className="h-5 w-5" />} 
+          icon={<ImageIcon className="h-5 w-5" />} 
           description="JPG, PNG, GIF, SVG" 
         />
         <StatsCard 
           title="Media" 
           value={(videoCount + audioCount).toString()} 
-          icon={<FileVideo className="h-5 w-5" />} 
+          icon={<Video className="h-5 w-5" />} 
           description={`${videoCount} videos, ${audioCount} audio`} 
         />
         <StatsCard 
@@ -185,7 +191,7 @@ export function Dashboard() {
           }`}
           onClick={() => setActiveFilter("images")}
         >
-          <FileImage className="h-4 w-4 mr-1" />
+          <ImageIcon className="h-4 w-4 mr-1" />
           Images
         </button>
         <button 
@@ -196,7 +202,7 @@ export function Dashboard() {
           }`}
           onClick={() => setActiveFilter("videos")}
         >
-          <FileVideo className="h-4 w-4 mr-1" />
+          <Video className="h-4 w-4 mr-1" />
           Videos
         </button>
         <button 
@@ -207,7 +213,7 @@ export function Dashboard() {
           }`}
           onClick={() => setActiveFilter("audio")}
         >
-          <FileAudio className="h-4 w-4 mr-1" />
+          <Music className="h-4 w-4 mr-1" />
           Audio
         </button>
         <button 

@@ -5,8 +5,11 @@ import { Image as ImageIcon, MoreVertical, Download, Trash2, Eye, X } from "luci
 import { useFiles } from "@/lib/context/FileContext";
 import FilePreview from "@/components/dashboard/FilePreview";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { PageWrapper } from "@/components/shared/PageWrapper";
+import Image from "next/image";
 
-export default function ImagesPage() {
+export function ImagesPage() {
   const { files, deleteFile } = useFiles();
   const imageFiles = files.filter(file => file.type === "image");
   const [selectedFile, setSelectedFile] = useState<typeof files[0] | null>(null);
@@ -58,16 +61,11 @@ export default function ImagesPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Images</h1>
-          <p className="text-muted-foreground">
-            Manage and organize your image files.
-          </p>
-        </div>
-      </div>
-      
+    <PageWrapper>
+      <PageHeader
+        title="Images"
+        description="Manage and organize your image files"
+      />
       <div className="mt-8">
         {imageFiles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -78,10 +76,11 @@ export default function ImagesPage() {
                 onClick={() => handlePreview(file)}
               >
                 <div className="aspect-video bg-muted relative">
-                  <img 
+                  <Image 
                     src={file.url} 
                     alt={file.name}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    fill
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-4 flex justify-between items-center">
@@ -171,6 +170,6 @@ export default function ImagesPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageWrapper>
   );
 } 

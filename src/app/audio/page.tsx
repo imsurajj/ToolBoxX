@@ -1,7 +1,7 @@
 import { AudioPage } from "@/components/dashboard/pages/AudioPage";
 
 export const metadata = {
-  title: "Audio | File Manager",
+  title: "Audio Files | File Manager",
   description: "Manage your audio files",
 };
 
