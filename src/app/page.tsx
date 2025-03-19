@@ -7,8 +7,11 @@ import {
   FileArchive, 
   FileCog, 
   Layers,
-  ArrowRight
+  ArrowRight,
+  Star,
+  Sparkles
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 type ToolCategory = "convert" | "compress" | "batch";
 
@@ -155,6 +158,15 @@ export default function HomePage() {
       cardElements.forEach((card) => observer.unobserve(card));
     };
   }, [filteredTools]);
+
+  // Add top features
+  const topFeatures = [
+    "PDF to Image",
+    "Image to PDF",
+    "Audio Converter",
+    "Video Converter",
+    "Merge PDFs"
+  ];
 
   return (
     <div>

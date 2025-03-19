@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageSquarePlus } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -17,7 +18,11 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
+  const mainNavItems = [
+    { name: "Home", href: "/" },
+  ];
+
+  const landingNavItems = [
     { name: "Features", href: "#features" },
     { name: "How it Works", href: "#how-it-works" },
     { name: "Pricing", href: "#pricing" },
@@ -48,7 +53,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+            {landingNavItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -57,11 +62,27 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            
+            {/* Roadmap Link */}
             <Link
-              href="/dashboard"
-              className="bg-primary text-primary-foreground px-6 py-2 rounded-full hover:bg-primary/90 transition-all duration-300 hover:scale-105 text-sm"
+              href="/roadmap"
+              className="text-sm font-medium text-black hover:text-primary transition-colors"
             >
-              Dashboard
+              Roadmap
+            </Link>
+
+            {/* Request Feature Button */}
+            <Link
+              href="/request-feature"
+              className={cn(
+                "relative flex items-center rounded-md px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors overflow-hidden"
+              )}
+            >
+              <span className="absolute inset-0 overflow-hidden rounded-md">
+                <span className="absolute left-0 top-0 h-full w-[150%] -translate-x-full hover:translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-in-out hover:duration-700 group-hover:translate-x-full" />
+              </span>
+              <MessageSquarePlus className="mr-2 h-4 w-4" />
+              <span className="relative">Request Feature</span>
             </Link>
           </div>
 
@@ -87,7 +108,7 @@ const Navbar = () => {
           }`}
         >
           <div className="bg-background/95 backdrop-blur-md rounded-2xl p-4 space-y-2 shadow-lg">
-            {navItems.map((item) => (
+            {landingNavItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -97,12 +118,23 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            
+            {/* Mobile Roadmap Link */}
             <Link
-              href="/dashboard"
+              href="/roadmap"
+              className="block px-4 py-2.5 text-sm font-medium text-black hover:text-primary hover:bg-accent/50 rounded-xl transition-all duration-300"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Roadmap
+            </Link>
+
+            {/* Mobile Request Feature Link */}
+            <Link
+              href="/request-feature"
               className="block px-4 py-2.5 text-sm text-primary hover:bg-primary/10 rounded-xl transition-all duration-300"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Dashboard
+              Request Feature
             </Link>
           </div>
         </div>
