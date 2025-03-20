@@ -5,7 +5,7 @@ import { useFiles } from "@/lib/context/FileContext";
 import { Upload, Check, X } from "lucide-react";
 
 export function UploadButton() {
-  const { addFile } = useFiles();
+  const { addFiles } = useFiles();
   const [isUploading, setIsUploading] = useState(false);
   const [notification, setNotification] = useState<{
     show: boolean;
@@ -22,21 +22,8 @@ export function UploadButton() {
     const fileCount = files.length;
 
     try {
-      // Process each file
-      Array.from(files).forEach((file) => {
-        // Create a URL for the file
-        const fileUrl = URL.createObjectURL(file);
-
-        // Add the file to the context
-        addFile({
-          id: crypto.randomUUID(),
-          name: file.name,
-          type: file.type,
-          size: file.size,
-          uploadDate: new Date().toISOString(),
-          url: fileUrl,
-        });
-      });
+      // Add files to the context
+      addFiles(Array.from(files));
 
       // Show success notification
       setNotification({

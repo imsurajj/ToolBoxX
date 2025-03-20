@@ -7,11 +7,8 @@ import {
   FileArchive, 
   FileCog, 
   Layers,
-  ArrowRight,
-  Star,
-  Sparkles
+  ArrowRight
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 
 type ToolCategory = "convert" | "compress" | "batch";
 
@@ -139,7 +136,7 @@ export default function HomePage() {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('data-id');
             if (id) {
-              setAnimatedCards((prev) => new Set([...prev, id]));
+              setAnimatedCards((prev) => new Set([...Array.from(prev), id]));
             }
           }
         });
@@ -158,15 +155,6 @@ export default function HomePage() {
       cardElements.forEach((card) => observer.unobserve(card));
     };
   }, [filteredTools]);
-
-  // Add top features
-  const topFeatures = [
-    "PDF to Image",
-    "Image to PDF",
-    "Audio Converter",
-    "Video Converter",
-    "Merge PDFs"
-  ];
 
   return (
     <div>

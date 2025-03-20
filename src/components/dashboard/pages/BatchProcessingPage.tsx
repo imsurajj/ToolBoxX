@@ -31,16 +31,6 @@ export function BatchProcessingPage({ defaultAction }: BatchProcessingPageProps)
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingComplete, setProcessingComplete] = useState(false);
-  const [prefix, setPrefix] = useState("");
-  const [suffix, setSuffix] = useState("");
-  const [replaceText, setReplaceText] = useState({ from: "", to: "" });
-  const [watermarkText, setWatermarkText] = useState("");
-  const [watermarkPosition, setWatermarkPosition] = useState("bottom-right");
-  const [resizeOptions, setResizeOptions] = useState({ 
-    width: 800, 
-    height: 600, 
-    maintainAspectRatio: true 
-  });
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -66,12 +56,6 @@ export function BatchProcessingPage({ defaultAction }: BatchProcessingPageProps)
     setSelectedAction(null);
     setUploadedFiles([]);
     setProcessingComplete(false);
-    setPrefix("");
-    setSuffix("");
-    setReplaceText({ from: "", to: "" });
-    setWatermarkText("");
-    setWatermarkPosition("bottom-right");
-    setResizeOptions({ width: 800, height: 600, maintainAspectRatio: true });
   };
 
   const formatFileSize = (bytes: number) => {

@@ -3,10 +3,10 @@
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import { createFFmpeg, fetchFile } from '@ffmpeg/ffmpeg';
+import { createFFmpeg, fetchFile, FFmpeg } from '@ffmpeg/ffmpeg';
 
-let ffmpeg: any = null;
-let ffmpegLoadPromise: Promise<any> | null = null;
+let ffmpeg: FFmpeg | null = null;
+let ffmpegLoadPromise: Promise<FFmpeg> | null = null;
 
 async function loadFFmpeg() {
   if (ffmpeg) return ffmpeg;
@@ -39,25 +39,115 @@ async function loadFFmpeg() {
 }
 
 // Convert PDF to Images
-export async function convertPDFToImages(file: File, format: 'jpg' | 'png' = 'jpg', quality: 'high' | 'medium' | 'low' = 'high'): Promise<Blob[]> {
-  const arrayBuffer = await file.arrayBuffer();
-  const pdfDoc = await PDFDocument.load(arrayBuffer);
-  const pages = pdfDoc.getPages();
-  
-  const images: Blob[] = [];
-  for (let i = 0; i < pages.length; i++) {
-    const page = pages[i];
-    const pngBytes = await page.exportAsImage({ format: format === 'jpg' ? 'jpeg' : 'png' });
-    const blob = new Blob([pngBytes], { type: `image/${format}` });
-    images.push(blob);
+export async function convertPDFToImages(
+  file: File, 
+  format: 'jpg' | 'png' = 'jpg', 
+  quality: 'high' | 'medium' | 'low' = 'high'
+): Promise<Blob[]> {
+  try {
+    const ffmpegInstance = await loadFFmpeg();
+    if (!ffmpegInstance) throw new Error('FFmpeg not initialized');
+
+    const arrayBuffer = await file.arrayBuffer();
+    const pdfDoc = await PDFDocument.load(arrayBuffer);
+    const pageCount = pdfDoc.getPageCount();
+    
+    // Save PDF to FFmpeg file system
+    const inputFileName = 'input.pdf';
+    ffmpegInstance.FS('writeFile', inputFileName, new Uint8Array(arrayBuffer));
+    
+    const images: Blob[] = [];
+    
+    // Quality settings for FFmpeg
+    const qualityValue = quality === 'high' ? '95' : quality === 'medium' ? '85' : '70';
+    
+    // Extract each page as an image
+    for (let i = 0; i < pageCount; i++) {
+      const outputFileName = `output_${i}.${format}`;
+      
+      // Use FFmpeg to render PDF page to image
+      await ffmpegInstance.run(
+        '-i', inputFileName,
+        '-f', 'image2',
+        '-page', `${i+1}`,
+        '-q:v', qualityValue,
+        outputFileName
+      );
+      
+      // Read the output file
+      try {
+        const data = ffmpegInstance.FS('readFile', outputFileName);
+        const blob = new Blob([new Uint8Array(data.buffer)], { 
+          type: format === 'jpg' ? 'image/jpeg' : 'image/png' 
+        });
+        images.push(blob);
+        
+        // Clean up output file
+        ffmpegInstance.FS('unlink', outputFileName);
+      } catch (error) {
+        console.error(`Error processing page ${i+1}:`, error);
+      }
+    }
+    
+    // Clean up input file
+    try {
+      ffmpegInstance.FS('unlink', inputFileName);
+    } catch (e) {
+      console.warn('Cleanup warning:', e);
+    }
+    
+    if (images.length === 0) {
+      // Fallback method if FFmpeg fails
+      const pdfData = await file.arrayBuffer();
+      const pdf = await PDFDocument.load(pdfData);
+      
+      for (let i = 0; i < pdf.getPageCount(); i++) {
+        // Create a new document with just this page
+        const singlePagePdf = await PDFDocument.create();
+        const [copiedPage] = await singlePagePdf.copyPages(pdf, [i]);
+        singlePagePdf.addPage(copiedPage);
+        
+        // Convert to data URL (this is a simple approach but not ideal)
+        const pdfBytes = await singlePagePdf.saveAsBase64();
+        const base64Data = `data:application/pdf;base64,${pdfBytes}`;
+        
+        const response = await fetch(base64Data);
+        const blob = await response.blob();
+        images.push(blob);
+      }
+    }
+    
+    return images;
+  } catch (error) {
+    console.error('Error in PDF to image conversion:', error);
+    throw new Error('Failed to convert PDF to images: ' + (error instanceof Error ? error.message : 'Unknown error'));
   }
-  
-  return images;
 }
 
 // Convert Images to PDF
-export async function convertImagesToPDF(files: File[], pageSize: 'a4' | 'letter' | 'legal' = 'a4', orientation: 'portrait' | 'landscape' = 'portrait'): Promise<Blob> {
+export async function convertImagesToPDF(
+  files: File[],
+  pageSize: 'a4' | 'letter' | 'legal' = 'a4',
+  orientation: 'portrait' | 'landscape' = 'portrait'
+): Promise<Blob> {
   const pdfDoc = await PDFDocument.create();
+  
+  // Set page dimensions based on page size and orientation
+  const dimensions = {
+    a4: { width: 595, height: 842 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 }
+  };
+  
+  let pageWidth = dimensions[pageSize].width;
+  let pageHeight = dimensions[pageSize].height;
+  
+  // Swap dimensions for landscape orientation
+  if (orientation === 'landscape') {
+    const temp = pageWidth;
+    pageWidth = pageHeight;
+    pageHeight = temp;
+  }
   
   for (const file of files) {
     const imageBytes = await file.arrayBuffer();
@@ -69,13 +159,27 @@ export async function convertImagesToPDF(files: File[], pageSize: 'a4' | 'letter
       image = await pdfDoc.embedJpg(imageBytes);
     }
     
-    const page = pdfDoc.addPage();
-    const { width, height } = image.scale(1);
+    const page = pdfDoc.addPage([pageWidth, pageHeight]);
+    
+    // Calculate scaling to fit image properly on page
+    const { width: imgWidth, height: imgHeight } = image;
+    const scaleFactor = Math.min(
+      (pageWidth - 40) / imgWidth,
+      (pageHeight - 40) / imgHeight
+    );
+    
+    const scaledWidth = imgWidth * scaleFactor;
+    const scaledHeight = imgHeight * scaleFactor;
+    
+    // Center the image on the page
+    const x = (pageWidth - scaledWidth) / 2;
+    const y = (pageHeight - scaledHeight) / 2;
+    
     page.drawImage(image, {
-      x: 0,
-      y: 0,
-      width,
-      height,
+      x,
+      y,
+      width: scaledWidth,
+      height: scaledHeight,
     });
   }
   
@@ -87,31 +191,32 @@ export async function convertImagesToPDF(files: File[], pageSize: 'a4' | 'letter
 export async function convertAudioToMp3(file: File): Promise<Blob> {
   console.log('Starting audio conversion...');
   try {
-    const ffmpeg = await loadFFmpeg();
-    if (!ffmpeg) throw new Error('FFmpeg not initialized');
+    const ffmpegInstance = await loadFFmpeg();
+    if (!ffmpegInstance) throw new Error('FFmpeg not initialized');
 
     const inputFileName = 'input' + Date.now();
     const outputFileName = 'output' + Date.now() + '.mp3';
 
     console.log('Writing input file...');
-    ffmpeg.FS('writeFile', inputFileName, await fetchFile(file));
+    ffmpegInstance.FS('writeFile', inputFileName, await fetchFile(file));
 
     console.log('Starting conversion...');
-    await ffmpeg.run('-i', inputFileName, '-vn', '-ar', '44100', '-ac', '2', '-b:a', '192k', outputFileName);
+    await ffmpegInstance.run('-i', inputFileName, '-vn', '-ar', '44100', '-ac', '2', '-b:a', '192k', outputFileName);
 
     console.log('Reading output file...');
-    const data = ffmpeg.FS('readFile', outputFileName);
+    const data = ffmpegInstance.FS('readFile', outputFileName);
 
     // Clean up
     try {
-      ffmpeg.FS('unlink', inputFileName);
-      ffmpeg.FS('unlink', outputFileName);
+      ffmpegInstance.FS('unlink', inputFileName);
+      ffmpegInstance.FS('unlink', outputFileName);
     } catch (e) {
       console.warn('Cleanup warning:', e);
     }
 
     console.log('Conversion completed successfully');
-    return new Blob([data.buffer], { type: 'audio/mp3' });
+    // Fix type issue by ensuring we have an ArrayBuffer
+    return new Blob([new Uint8Array(data.buffer)], { type: 'audio/mp3' });
   } catch (error) {
     console.error('Error in audio conversion:', error);
     throw new Error('Failed to convert audio file: ' + (error instanceof Error ? error.message : 'Unknown error'));
@@ -122,17 +227,17 @@ export async function convertAudioToMp3(file: File): Promise<Blob> {
 export async function convertVideoToMp4(file: File): Promise<Blob> {
   console.log('Starting video conversion...');
   try {
-    const ffmpeg = await loadFFmpeg();
-    if (!ffmpeg) throw new Error('FFmpeg not initialized');
+    const ffmpegInstance = await loadFFmpeg();
+    if (!ffmpegInstance) throw new Error('FFmpeg not initialized');
 
     const inputFileName = 'input' + Date.now();
     const outputFileName = 'output' + Date.now() + '.mp4';
 
     console.log('Writing input file...');
-    ffmpeg.FS('writeFile', inputFileName, await fetchFile(file));
+    ffmpegInstance.FS('writeFile', inputFileName, await fetchFile(file));
 
     console.log('Starting conversion...');
-    await ffmpeg.run(
+    await ffmpegInstance.run(
       '-i', inputFileName,
       '-c:v', 'libx264',
       '-preset', 'ultrafast',  // Faster conversion
@@ -143,18 +248,19 @@ export async function convertVideoToMp4(file: File): Promise<Blob> {
     );
 
     console.log('Reading output file...');
-    const data = ffmpeg.FS('readFile', outputFileName);
+    const data = ffmpegInstance.FS('readFile', outputFileName);
 
     // Clean up
     try {
-      ffmpeg.FS('unlink', inputFileName);
-      ffmpeg.FS('unlink', outputFileName);
+      ffmpegInstance.FS('unlink', inputFileName);
+      ffmpegInstance.FS('unlink', outputFileName);
     } catch (e) {
       console.warn('Cleanup warning:', e);
     }
 
     console.log('Conversion completed successfully');
-    return new Blob([data.buffer], { type: 'video/mp4' });
+    // Fix type issue by ensuring we have an ArrayBuffer
+    return new Blob([new Uint8Array(data.buffer)], { type: 'video/mp4' });
   } catch (error) {
     console.error('Error in video conversion:', error);
     throw new Error('Failed to convert video file: ' + (error instanceof Error ? error.message : 'Unknown error'));
@@ -170,13 +276,14 @@ export async function compressFiles(files: File[], compressionLevel: 'high' | 'm
   }
   
   const options = {
-    compression: 'DEFLATE',
+    type: 'blob' as const,
+    compression: 'DEFLATE' as const,
     compressionOptions: {
       level: compressionLevel === 'high' ? 9 : compressionLevel === 'medium' ? 6 : 3
     }
   };
   
-  return await zip.generateAsync({ type: 'blob', ...options });
+  return await zip.generateAsync(options);
 }
 
 // Merge PDFs

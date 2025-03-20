@@ -18,10 +18,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const mainNavItems = [
-    { name: "Home", href: "/" },
-  ];
-
   const landingNavItems = [
     { name: "Features", href: "#features" },
     { name: "How it Works", href: "#how-it-works" },

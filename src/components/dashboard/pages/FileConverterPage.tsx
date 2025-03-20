@@ -26,16 +26,7 @@ import {
   resizeImage,
   downloadBlob
 } from "@/lib/utils/fileConverter";
-import dynamic from 'next/dynamic';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-
-// Dynamically import PDF-lib to avoid SSR issues
-const PDFLib = dynamic(() => import('pdf-lib'), {
-  ssr: false
-});
+import JSZip from "jszip";
 
 type ConversionType = 
   | "pdf-to-image" 
@@ -63,9 +54,9 @@ interface FileConverterPageProps {
 
 export function FileConverterPage({ defaultConversion }: FileConverterPageProps) {
   const [selectedConversion, setSelectedConversion] = useState<ConversionType | null>(defaultConversion || null);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [conversionComplete, setConversionComplete] = useState(false);
-  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [convertedFiles, setConvertedFiles] = useState<Blob[]>([]);
   const [imageFormat, setImageFormat] = useState<'jpg' | 'png'>('jpg');
   const [imageQuality, setImageQuality] = useState<'high' | 'medium' | 'low'>('high');
@@ -76,7 +67,6 @@ export function FileConverterPage({ defaultConversion }: FileConverterPageProps)
   const [rotationDegrees, setRotationDegrees] = useState<number>(90);
   const [maxWidth, setMaxWidth] = useState<number>(1920);
   const [maxHeight, setMaxHeight] = useState<number>(1080);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   // Conversion options
   const conversionOptions: ConversionOption[] = [
@@ -184,7 +174,6 @@ export function FileConverterPage({ defaultConversion }: FileConverterPageProps)
       const fileArray = Array.from(e.target.files);
       const invalidFiles = fileArray.filter(file => {
         const fileType = file.type.toLowerCase();
-        const fileExtension = file.name.split('.').pop()?.toLowerCase();
         
         switch (selectedConversion) {
           case 'pdf-to-image':
@@ -350,7 +339,7 @@ export function FileConverterPage({ defaultConversion }: FileConverterPageProps)
       const zip = new JSZip();
       
       convertedFiles.forEach((blob, index) => {
-        let originalName = uploadedFiles[index]?.name || `file_${index + 1}`;
+        const originalName = uploadedFiles[index]?.name || `file_${index + 1}`;
         const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
         
         const extension = selectedConversion === 'pdf-to-image' ? `.${imageFormat}` :

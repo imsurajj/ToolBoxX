@@ -6,8 +6,7 @@ import {
   ThumbsDown,
   Star,
   Rocket,
-  Construction,
-  CheckCircle2
+  Construction
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

@@ -10,14 +10,13 @@ import {
   Image, 
   FileUp, 
   Cloud, 
-  Cpu, 
-  Code,
   ThumbsUp,
   ThumbsDown,
   Rocket,
   Settings,
   Layers
 } from "lucide-react";
+import React from "react";
 
 type Status = "Launched" | "In Progress" | "Upcoming";
 
@@ -27,7 +26,7 @@ interface Feature {
   status: Status;
   upvotes: number;
   downvotes: number;
-  icon: any;
+  icon: React.ElementType;
 }
 
 // Helper function to sort features by status priority
@@ -127,7 +126,7 @@ export default function RoadmapPage() {
     
     if (savedFeatures) {
       const parsedFeatures = JSON.parse(savedFeatures);
-      setFeatures(parsedFeatures.map((feature: any) => ({
+      setFeatures(parsedFeatures.map((feature: Omit<Feature, 'icon'>) => ({
         ...feature,
         icon: initialFeatures.find(f => f.title === feature.title)?.icon
       })));
@@ -274,7 +273,7 @@ export default function RoadmapPage() {
           animate="show"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {filteredFeatures.map((feature) => (
+          {filteredFeatures.map((feature, index) => (
             <motion.div
               key={feature.title}
               variants={item}
@@ -283,12 +282,13 @@ export default function RoadmapPage() {
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center space-x-3">
-                  <motion.div 
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.5 }}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.1 }}
                     className="p-2 bg-primary/10 rounded-lg"
                   >
-                    <feature.icon className="h-5 w-5 text-primary" />
+                    {React.createElement(feature.icon, { className: "h-6 w-6 text-primary" })}
                   </motion.div>
                   <div>
                     <h3 className="font-semibold text-foreground">{feature.title}</h3>
