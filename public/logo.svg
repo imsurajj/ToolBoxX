@@ -1,3 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" fill="#0284c7" />
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" style="color-scheme: light dark;">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .bg-circle { fill: #0ea5e9; opacity: 0.2; }
+      .folder-body { fill: #0ea5e9; }
+      .folder-tab { fill: #38bdf8; }
+      .file-bg { fill: #e2e8f0; }
+      .file-line { fill: #0369a1; }
+      .accent { stroke: #e2e8f0; }
+    }
+    @media (prefers-color-scheme: light) {
+      .bg-circle { fill: #0ea5e9; opacity: 0.1; }
+      .folder-body { fill: #0ea5e9; }
+      .folder-tab { fill: #38bdf8; }
+      .file-bg { fill: white; }
+      .file-line { fill: #0369a1; }
+      .accent { stroke: white; }
+    }
+  </style>
+  
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="248" class="bg-circle" />
+  
+  <!-- Main Folder Shape -->
+  <path d="M128 144C128 135.163 135.163 128 144 128H224L256 160H368C376.837 160 384 167.163 384 176V368C384 376.837 376.837 384 368 384H144C135.163 384 128 376.837 128 368V144Z" class="folder-body" />
+  
+  <!-- Folder Tab -->
+  <path d="M144 128H224L256 160H368C376.837 160 384 167.163 384 176V192H128V144C128 135.163 135.163 128 144 128Z" class="folder-tab" />
+  
+  <!-- File Icons -->
+  <rect x="176" y="224" width="64" height="80" rx="4" class="file-bg" opacity="0.9" />
+  <rect x="184" y="240" width="48" height="4" rx="2" class="file-line" />
+  <rect x="184" y="252" width="48" height="4" rx="2" class="file-line" />
+  <rect x="184" y="264" width="32" height="4" rx="2" class="file-line" />
+  
+  <rect x="272" y="224" width="64" height="80" rx="4" class="file-bg" opacity="0.9" />
+  <rect x="280" y="240" width="48" height="4" rx="2" class="file-line" />
+  <rect x="280" y="252" width="48" height="4" rx="2" class="file-line" />
+  <rect x="280" y="264" width="32" height="4" rx="2" class="file-line" />
+  
+  <!-- Accent Line -->
+  <path d="M128 208H384" class="accent" stroke-width="4" stroke-linecap="round" />
 </svg> 

@@ -49,7 +49,7 @@ export function DashboardNavbar() {
       className={cn(
         "fixed w-full z-50 transition-all duration-300",
         isScrolled
-          ? "bg-background/70 backdrop-blur-md shadow-lg"
+          ? "bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 shadow-lg"
           : "bg-background",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full"
       )}

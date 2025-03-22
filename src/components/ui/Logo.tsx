@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { FolderOpen, Folder } from "lucide-react";
+import Image from "next/image";
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -13,11 +14,27 @@ interface LogoProps {
 export function Logo({ showText = true, className }: LogoProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  
+  const { } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  // After mounting, we have access to the theme
   useEffect(() => {
-    // Add initial load animation
+    setMounted(true);
     setIsLoaded(true);
   }, []);
+  
+  // Prevent flash of incorrect theme before mount
+  if (!mounted) {
+    return (
+      <div className={cn(
+        "flex items-center gap-2 group",
+        className
+      )}>
+        <div className="w-6 h-6"></div>
+        {showText && <span className="font-bold text-lg">ToolBoxX</span>}
+      </div>
+    );
+  }
   
   return (
     <Link 
@@ -36,15 +53,20 @@ export function Logo({ showText = true, className }: LogoProps) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative w-6 h-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-[5deg]">
-        {isHovered ? (
-          <FolderOpen className="h-6 w-6 text-primary absolute top-0 left-0 transition-all duration-300 animate-pulse" />
-        ) : (
-          <Folder className="h-6 w-6 text-primary absolute top-0 left-0 transition-all duration-300" />
-        )}
+        <Image 
+          src="/favicon.svg" 
+          alt="ToolBoxX Logo" 
+          width={24} 
+          height={24} 
+          className={cn(
+            "absolute top-0 left-0 transition-all duration-300",
+            isHovered ? "scale-110" : "scale-100"
+          )}
+        />
       </div>
       {showText && (
         <span className="font-bold text-lg transition-all duration-300 group-hover:text-primary group-hover:tracking-wide">
-          FileManager
+          ToolBoxX
         </span>
       )}
     </Link>

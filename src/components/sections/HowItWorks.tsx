@@ -65,7 +65,7 @@ const HowItWorks = () => {
             How It Works
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get started with FileManager in four simple steps
+            Get started with ToolBoxX in four simple steps
           </p>
         </div>
 

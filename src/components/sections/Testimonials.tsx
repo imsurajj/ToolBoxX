@@ -11,7 +11,7 @@ const testimonials = [
     company: "TechCorp",
     image: "/testimonials/sarah.jpg",
     content:
-      "FileManager has completely transformed how our team handles file organization. The intuitive interface and powerful features make it a joy to use.",
+      "ToolBoxX has completely transformed how our team handles file organization. The intuitive interface and powerful features make it a joy to use.",
     rating: 5,
   },
   {
@@ -29,7 +29,7 @@ const testimonials = [
     company: "GrowthCo",
     image: "/testimonials/emma.jpg",
     content:
-      "As someone who deals with countless files daily, FileManager's search and organization features have saved me countless hours.",
+      "As someone who deals with countless files daily, ToolBoxX's search and organization features have saved me countless hours.",
     rating: 5,
   },
   {

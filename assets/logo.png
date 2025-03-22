@@ -1,0 +1,10 @@
+# Logo Image Placeholder
+
+This text file serves as a placeholder for the logo image file. 
+In a real implementation, this should be replaced with an actual PNG image file for the ToolBoxX logo.
+
+Requirements for the image:
+- Format: PNG with transparency
+- Dimensions: Approximately 200x60 pixels
+- Content: "ToolBoxX" text with a file/folder icon
+- Colors: Blue primary color (#1E40AF) with accent colors 

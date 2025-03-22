@@ -7,6 +7,7 @@ import { DashboardNavbar } from "@/components/dashboard/DashboardNavbar";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -15,10 +16,11 @@ export const metadata: Metadata = {
   description: "Transform, optimize, and organize your files with our powerful suite of tools",
   icons: {
     icon: [
-      { url: '/logo.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico' }
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', type: 'image/x-icon' }
     ],
-    apple: { url: '/apple-icon.png', type: 'image/png' }
+    shortcut: { url: '/favicon.svg', type: 'image/svg+xml' },
+    apple: { url: '/apple-icon.svg', type: 'image/svg+xml' }
   },
 };
 
@@ -32,15 +34,16 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <FileProvider>
-            <div className="min-h-screen">
+            <div className="min-h-screen flex flex-col">
               <DashboardNavbar />
-              <main className="pt-16 w-full min-h-screen">
-                <div className="container mx-auto p-4 md:p-6">
+              <main className="pt-16 w-full flex-grow">
+                <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl">
                   <PageTransition>
                     {children}
                   </PageTransition>
                 </div>
               </main>
+              <Footer />
               <ScrollToTop />
             </div>
           </FileProvider>

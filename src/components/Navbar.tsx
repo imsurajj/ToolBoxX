@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, MessageSquarePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Logo } from "./ui/Logo";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,23 +30,18 @@ const Navbar = () => {
     <nav
       className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "py-4"
+          ? "py-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50"
           : "py-4 bg-background/80 backdrop-blur-md border-b border-border/40"
       }`}
     >
       <div className={`mx-auto transition-all duration-300 ${
         isScrolled
-          ? "max-w-[80%] bg-background/80 backdrop-blur-md shadow-lg rounded-full px-8 py-1"
+          ? "max-w-[80%] bg-white/90 backdrop-blur-md shadow-lg rounded-full px-8 py-1"
           : "max-w-7xl px-4 sm:px-6 lg:px-8"
       }`}>
         <div className="flex items-center justify-between h-11">
           {/* Logo */}
-          <Link
-            href="/"
-            className="text-xl font-bold text-primary hover:text-primary/80 transition-colors"
-          >
-            FileManager
-          </Link>
+          <Logo />
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">

@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: [], // Add any image domains you need
+    domains: [
+      'randomuser.me',
+      'images.unsplash.com'
+    ], // Add any image domains you need
   },
   webpack: (config) => {
     config.resolve.fallback = {

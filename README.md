@@ -1,120 +1,97 @@
-# File Manager Pro
+# ToolBoxX - File Management Tools
 
-A modern, feature-rich file management application built with Next.js and TypeScript. This application provides a comprehensive suite of file management tools including file conversion, batch processing, and organization features.
+Transform, optimize, and organize your files with our powerful suite of tools.
 
-## 🌟 Features
 
-### File Management
-- 📁 Organize files by type (Documents, Images, Audio, Video)
-- 🔍 Quick search and filter capabilities
-- 📊 File statistics and usage analytics
-- 🗑️ Easy file deletion and management
+## About
 
-### File Conversion
-- 📄 PDF to Image conversion
-- 🖼️ Image to PDF conversion
-- 🎵 Audio format conversion (WAV, OGG, FLAC to MP3)
-- 🎥 Video format conversion (AVI, MOV, WMV to MP4)
-- 📦 File compression with quality options
+ToolBoxX is a comprehensive file management solution that helps you convert, compress, and batch process various file formats with ease. Our intuitive interface makes complex file operations simple and efficient.
 
-### Batch Processing
-- ✨ Batch rename files with patterns
-- 🔄 Convert multiple files simultaneously
-- 📏 Batch resize images
-- 🗜️ Bulk file compression
-- 💧 Add watermarks to multiple images
+## Features
 
-### Additional Features
-- 🌓 Dark/Light mode support
-- 📱 Responsive design for all devices
-- ⚡ Fast and efficient processing
-- 🔒 Secure file handling
-- 💾 Local storage persistence
+We're constantly improving ToolBoxX with new features and enhancements. Here's what we currently offer:
 
-## 🚀 Getting Started
+### Conversion Tools
+- ✅ PDF to Image - Convert PDF documents to JPG or PNG images
+- ✅ Image to PDF - Convert images to PDF documents
+- ✅ Word to PDF - Convert DOCX files to PDF format
+- ✅ PDF to Word - Extract content from PDFs to Word format
+- ✅ Excel to PDF - Convert spreadsheets to PDF documents
+- ✅ PowerPoint to PDF - Convert presentations to PDF format
+- ⏳ HTML to PDF - Convert web pages to PDF documents
+- ⏳ Markdown to PDF - Convert markdown files to PDF format
+- ⏳ CSV to Excel - Convert CSV files to Excel spreadsheets
+- ⏳ JSON to CSV - Convert JSON data to CSV format
 
-### Prerequisites
-- Node.js 18.x or higher
-- Yarn or npm package manager
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/imsurajj/ToolBoxX
-cd file-manager
-```
-
-2. Install dependencies:
-```bash
-yarn install
-# or
-npm install
-```
-
-3. Run the development server:
-```bash
-yarn dev
-# or
-npm run dev
-```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 🛠️ Built With
-
-- [Next.js 14](https://nextjs.org/) - The React framework for production
-- [TypeScript](https://www.typescriptlang.org/) - For type safety
-- [Tailwind CSS](https://tailwindcss.com/) - For styling
-- [Lucide Icons](https://lucide.dev/) - For beautiful icons
-- [React Context](https://react.dev/reference/react/useContext) - For state management
-
-## 📖 Usage
-
-### File Upload
-1. Navigate to the upload section
-2. Drag and drop files or click to browse
-3. Select the files you want to upload
-4. Files will be automatically categorized
-
-### File Conversion
-1. Go to the converter section
-2. Choose your desired conversion type
-3. Upload the file(s) you want to convert
-4. Configure conversion settings
-5. Click "Start Conversion"
-6. Download the converted file(s)
+### Compression Tools
+- ✅ Compress Files - Reduce file size while maintaining quality
+- ✅ Compress Images - Optimize images for web and storage
+- ✅ Compress PDF - Reduce PDF file size without quality loss
+- ✅ Compress Video - Shrink video files with minimal quality loss
+- ⏳ Bulk Image Compression - Process multiple images at once
+- ⏳ Lossless Compression - Compress without losing any data
 
 ### Batch Processing
-1. Access the batch processing section
-2. Select the operation type (rename, resize, etc.)
-3. Upload multiple files
-4. Configure batch settings
-5. Start processing
-6. Download processed files
+- ✅ Batch Convert - Process multiple files at once
+- ✅ Batch Rename - Rename multiple files with patterns
+- ✅ Batch Resize - Resize multiple images at once
+- ✅ Batch Watermark - Add watermarks to multiple files
+- ⏳ Scheduled Batch Jobs - Set up recurring file operations
 
-## 🤝 Contributing
+### File Organization
+- ✅ File Sorter - Organize files by type, date, or size
+- ✅ Duplicate Finder - Locate and remove duplicate files
+- ✅ File Merger - Combine multiple files into one
+- ✅ File Splitter - Split large files into smaller chunks
+- ⏳ Smart File Tagging - Auto-tag files for better organization
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Security Features
+- ✅ Password Protect PDF - Add password security to PDF files
+- ✅ Encrypt Files - Secure your sensitive documents
+- ✅ Secure Delete - Permanently remove files from your system
+- ✅ File History - Track changes and versioning
+- ⏳ Digital Signatures - Add digital signatures to documents
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+### Media Tools
+- ✅ Image Editor - Basic editing tools for images
+- ✅ Audio Converter - Convert between audio formats
+- ✅ Video Trimmer - Cut and trim video files
+- ✅ Metadata Editor - View and edit file metadata
+- ⏳ Screenshot Tool - Capture and edit screenshots
 
-## 📝 License
+### Additional Utilities
+- ✅ QR Code Generator - Create QR codes from text or URLs
+- ✅ Text Extractor - Extract text from images and PDFs
+- ✅ Color Picker - Sample colors from images
+- ✅ Image to Text (OCR) - Convert image text to editable text
+- ⏳ Code Beautifier - Format and beautify code files
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+### Cloud Integration
+- ✅ Cloud Storage Sync - Connect to popular cloud services
+- ✅ Automatic Backup - Backup important files automatically
+- ✅ Share Files - Generate sharing links for your files
+- ✅ Cross-device Access - Access your files from any device
+- ⏳ Collaborative Editing - Edit files with team members
 
-## 🙏 Acknowledgments
+### Custom Solutions
+- ⏳ API Access - Integrate our tools with your applications
+- ⏳ Workflow Automation - Create custom file processing workflows
+- ⏳ Advanced Analytics - Get insights about your file usage
+- ⏳ Enterprise Controls - Management tools for teams
+- ⏳ White-label Options - Customize with your own branding
 
-- Thanks to all contributors who have helped shape this project
-- Special thanks to the Next.js and React communities
-- Inspired by modern file management needs
+Legend:
+- ✅ Available
+- ⏳ Coming Soon
 
-## 📧 Contact
+## Getting Started
 
-Your Name - [@yourtwitter](https://twitter.com/yourtwitter)
+Visit our website at [toolboxx.example.com](https://toolboxx.vercel.app) to start using ToolBoxX today.
 
-Project Link: [https://github.com/yourusername/file-manager](https://github.com/yourusername/file-manager)
+## Roadmap
+
+Check our [Roadmap](https://toolboxx.vercel.app/roadmap) for upcoming features and improvements.
+
+## Support
+
+Have questions? Visit our [Support Center](https://toolboxx.vercel.app/support)

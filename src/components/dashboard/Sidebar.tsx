@@ -107,7 +107,7 @@ export function Sidebar({ className }: SidebarProps) {
               Tools
             </h2>
             {toolsItems.map((item) => {
-              const isActive = pathname === item.href || pathname.startsWith(item.href);
+              const isActive = pathname === item.href || (pathname?.startsWith(item.href) ?? false);
               return (
                 <Link
                   key={item.href}

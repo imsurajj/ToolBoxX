@@ -53,7 +53,7 @@ const CTA = () => {
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Join thousands of users who are already managing their files more
-                efficiently with FileManager.
+                efficiently with ToolBoxX.
               </p>
             </div>
 
