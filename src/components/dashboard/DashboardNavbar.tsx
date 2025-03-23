@@ -13,10 +13,19 @@ export function DashboardNavbar() {
   const [isLoading, setIsLoading] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [announcementVisible, setAnnouncementVisible] = useState(true);
   
   const isRequestFeaturePage = pathname === "/request-feature";
 
   useEffect(() => {
+    // Reset the announcement visibility on page load
+    try {
+      sessionStorage.removeItem('announcementDismissed');
+      setAnnouncementVisible(true);
+    } catch (error) {
+      console.error("Error managing sessionStorage:", error);
+    }
+    
     // Add animation on mount
     const timer = setTimeout(() => {
       setIsVisible(true);
@@ -26,10 +35,18 @@ export function DashboardNavbar() {
       setIsScrolled(window.scrollY > 20);
     };
 
+    // Listen for announcement bar dismissal
+    const handleAnnouncementDismissed = () => {
+      setAnnouncementVisible(false);
+    };
+
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("announcementDismissed", handleAnnouncementDismissed);
+    
     return () => {
       clearTimeout(timer);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("announcementDismissed", handleAnnouncementDismissed);
     };
   }, []);
 
@@ -48,8 +65,9 @@ export function DashboardNavbar() {
     <header 
       className={cn(
         "fixed w-full z-50 transition-all duration-300",
+        announcementVisible ? "top-[42px]" : "top-0", // Adjust top position based on announcement visibility
         isScrolled
-          ? "bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 shadow-lg"
+          ? "bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 shadow-lg dark:from-blue-950 dark:via-indigo-950 dark:to-purple-950"
           : "bg-background",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full"
       )}
@@ -65,7 +83,7 @@ export function DashboardNavbar() {
             {/* Roadmap Link */}
             <Link
               href="/roadmap"
-              className="text-sm font-medium text-black hover:text-primary transition-colors"
+              className="text-sm font-medium text-black hover:text-primary transition-colors dark:text-white"
             >
               Roadmap
             </Link>

@@ -68,10 +68,10 @@ export default function CareersPage() {
           <div className="space-y-6">
             <h2 className="text-2xl md:text-3xl font-bold">Why Join ToolBoxX?</h2>
             <p className="text-muted-foreground">
-              At ToolBoxX, we're building tools that simplify complex file operations for users worldwide. Our team is passionate about creating intuitive, powerful solutions that make digital workflows more efficient.
+              At ToolBoxX, we&apos;re building tools that simplify complex file operations for users worldwide. Our team is passionate about creating intuitive, powerful solutions that make digital workflows more efficient.
             </p>
             <p className="text-muted-foreground">
-              We're a remote-first company with team members across the globe, connected by our shared mission to make powerful file management accessible to everyone.
+              We&apos;re a remote-first company with team members across the globe, connected by our shared mission to make powerful file management accessible to everyone.
             </p>
             <div className="pt-2">
               <Link 
@@ -171,7 +171,7 @@ export default function CareersPage() {
             </div>
             <h3 className="text-xl font-bold mb-2">No Current Openings</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-              We don't have any open positions at the moment, but we're always looking for talented individuals to join our team. 
+              We don&apos;t have any open positions at the moment, but we&apos;re always looking for talented individuals to join our team. 
               Feel free to send us your resumé for future consideration.
             </p>
             <Link 
@@ -189,9 +189,9 @@ export default function CareersPage() {
       {jobOpenings.length > 0 && (
         <section className="container mx-auto bg-slate-50 rounded-xl p-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-xl font-bold mb-3">Don't see a role that fits?</h2>
+            <h2 className="text-xl font-bold mb-3">Don&apos;t see a role that fits?</h2>
             <p className="text-muted-foreground mb-6">
-              We're always on the lookout for talented individuals. If you're passionate about what we do but don't see a role that matches your skills, send us your resume anyway!
+              We&apos;re always on the lookout for talented individuals. If you&apos;re passionate about what we do but don&apos;t see a role that matches your skills, send us your resume anyway!
             </p>
             <Link
               href="/contact"
@@ -216,7 +216,7 @@ export default function CareersPage() {
               </div>
               <h3 className="text-lg font-semibold mb-2 mt-2">Application Review</h3>
               <p className="text-muted-foreground text-sm">
-                We review your application, resume, and any additional materials you've submitted. If there's a potential match, we'll reach out to schedule an initial conversation.
+                We review your application, resume, and any additional materials you&apos;ve submitted. If there&apos;s a potential match, we&apos;ll reach out to schedule an initial conversation.
               </p>
             </div>
             
@@ -226,7 +226,7 @@ export default function CareersPage() {
               </div>
               <h3 className="text-lg font-semibold mb-2 mt-2">Interviews & Assessment</h3>
               <p className="text-muted-foreground text-sm">
-                You'll speak with team members from different departments and complete a practical assessment relevant to your role to demonstrate your skills and approach.
+                You&apos;ll speak with team members from different departments and complete a practical assessment relevant to your role to demonstrate your skills and approach.
               </p>
             </div>
             
@@ -236,7 +236,7 @@ export default function CareersPage() {
               </div>
               <h3 className="text-lg font-semibold mb-2 mt-2">Offer & Onboarding</h3>
               <p className="text-muted-foreground text-sm">
-                If there's a mutual fit, we'll extend an offer and work with you to ensure a smooth onboarding process as you join our team and begin contributing to our mission.
+                If there&apos;s a mutual fit, we&apos;ll extend an offer and work with you to ensure a smooth onboarding process as you join our team and begin contributing to our mission.
               </p>
             </div>
           </div>
@@ -245,9 +245,9 @@ export default function CareersPage() {
 
       {/* No Openings Notice */}
       <section className="container mx-auto text-center">
-        <h3 className="text-xl font-semibold mb-2">Don't see the right role?</h3>
+        <h3 className="text-xl font-semibold mb-2">Don&apos;t see the right role?</h3>
         <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-          We're always interested in connecting with talented individuals. Send your resume and tell us how you could contribute to our team.
+          We&apos;re always interested in connecting with talented individuals. Send your resume and tell us how you could contribute to our team.
         </p>
         <Link 
           href="/contact"

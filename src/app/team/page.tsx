@@ -182,7 +182,7 @@ export default function TeamPage() {
           <div className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-bold">Join Our Team</h2>
             <p className="text-muted-foreground">
-              We're always looking for talented individuals who are passionate about creating great software. If you're excited about simplifying complex problems and building tools that help people work more efficiently, we'd love to hear from you.
+              We&apos;re always looking for talented individuals who are passionate about creating great software. If you&apos;re excited about simplifying complex problems and building tools that help people work more efficiently, we&apos;d love to hear from you.
             </p>
             <div className="pt-2">
               <Link 

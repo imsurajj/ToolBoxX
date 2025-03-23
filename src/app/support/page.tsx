@@ -249,7 +249,7 @@ export default function SupportPage() {
               ) : (
                 <div className="text-center py-8 bg-card rounded-lg border border-border p-6">
                   <HelpCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-lg font-medium mb-2">No results found for "{searchQuery}"</p>
+                  <p className="text-lg font-medium mb-2">No results found for &quot;{searchQuery}&quot;</p>
                   <p className="text-muted-foreground mb-6">Try a different search term or browse all FAQs</p>
                   <button
                     onClick={() => {
@@ -265,7 +265,7 @@ export default function SupportPage() {
             </div>
             
             <div className="mt-12 text-center">
-              <p className="text-muted-foreground mb-4">Still have questions? We're here to help!</p>
+              <p className="text-muted-foreground mb-4">Still have questions? We&apos;re here to help!</p>
               <Link
                 href="mailto:support@toolboxx.example.com"
                 className="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"

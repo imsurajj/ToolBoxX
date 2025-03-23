@@ -279,7 +279,7 @@ export default function PrivacyPage() {
                   <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
                     <h2 className="text-xl font-bold mb-3">9. Changes to This Privacy Policy</h2>
                     <p className="text-sm">
-                      We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                      We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                     </p>
                   </div>
                   

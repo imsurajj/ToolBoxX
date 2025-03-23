@@ -1,9 +1,3 @@
-import { 
-  Users, 
-  Award, 
-  Target, 
-  Rocket
-} from "lucide-react";
 import Image from "next/image";
 
 export default function AboutPage() {

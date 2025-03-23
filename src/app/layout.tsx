@@ -8,6 +8,8 @@ import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import Footer from "@/components/Footer";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import { MainContentWrapper } from "@/components/MainContentWrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,14 +37,15 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <FileProvider>
             <div className="min-h-screen flex flex-col">
+              <AnnouncementBar />
               <DashboardNavbar />
-              <main className="pt-16 w-full flex-grow">
+              <MainContentWrapper>
                 <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl">
                   <PageTransition>
                     {children}
                   </PageTransition>
                 </div>
-              </main>
+              </MainContentWrapper>
               <Footer />
               <ScrollToTop />
             </div>

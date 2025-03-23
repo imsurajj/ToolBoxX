@@ -141,7 +141,7 @@ export default function FeaturesPage() {
             </div>
             <h2 className="text-3xl font-bold">Your Files, Your Control</h2>
             <p className="text-lg text-muted-foreground">
-              We prioritize your data privacy and security. Most processing happens directly in your browser, and we don't store your files unnecessarily.
+              We prioritize your data privacy and security. Most processing happens directly in your browser, and we don&apos;t store your files unnecessarily.
             </p>
             <ul className="space-y-3">
               {[

@@ -1,14 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
+  const [announcementBarVisible, setAnnouncementBarVisible] = useState(true);
 
   useEffect(() => {
+    // Check for announcement bar visibility
+    const checkAnnouncementBar = () => {
+      try {
+        const isDismissed = sessionStorage.getItem('announcementDismissed');
+        setAnnouncementBarVisible(!isDismissed);
+      } catch (error) {
+        console.error("Error checking sessionStorage:", error);
+      }
+    };
+
+    // Run initially
+    checkAnnouncementBar();
+
+    // Listen for announcement dismissal
+    const handleAnnouncementDismissed = () => {
+      setAnnouncementBarVisible(false);
+    };
+    
+    window.addEventListener("announcementDismissed", handleAnnouncementDismissed);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -24,13 +45,16 @@ const Hero = () => {
       observer.observe(heroRef.current);
     }
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("announcementDismissed", handleAnnouncementDismissed);
+    };
   }, []);
 
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className={`relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden ${announcementBarVisible ? 'pt-28' : 'pt-24'} pb-20`}
     >
       {/* Background Gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />

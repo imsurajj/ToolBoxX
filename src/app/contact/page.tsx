@@ -10,7 +10,7 @@ export default function ContactPage() {
           Get in <span className="text-primary">Touch</span>
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-          Have questions or need assistance? We're here to help
+          Have questions or need assistance? We&apos;re here to help
         </p>
       </section>
 
@@ -240,14 +240,14 @@ export default function ContactPage() {
           <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
             <h3 className="text-lg font-semibold mb-2">What file formats do you support?</h3>
             <p className="text-muted-foreground">
-              Our tools support a wide variety of file formats including PDF, images (JPG, PNG, SVG, etc.), audio files (MP3, WAV), video files (MP4, MOV), and more. Check each tool's specific page for detailed format support.
+              Our tools support a wide variety of file formats including PDF, images (JPG, PNG, SVG, etc.), audio files (MP3, WAV), video files (MP4, MOV), and more. Check each tool&apos;s specific page for detailed format support.
             </p>
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
             <h3 className="text-lg font-semibold mb-2">Is my data secure?</h3>
             <p className="text-muted-foreground">
-              Yes, we take data security seriously. Files are processed in your browser whenever possible, and we don't store your files on our servers unless absolutely necessary for processing. Any temporarily stored files are automatically deleted after processing.
+              Yes, we take data security seriously. Files are processed in your browser whenever possible, and we don&apos;t store your files on our servers unless absolutely necessary for processing. Any temporarily stored files are automatically deleted after processing.
             </p>
           </div>
 
@@ -261,7 +261,7 @@ export default function ContactPage() {
           <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
             <h3 className="text-lg font-semibold mb-2">How do I upgrade my plan?</h3>
             <p className="text-muted-foreground">
-              You can upgrade to a premium plan by visiting your account settings and selecting "Upgrade Plan." We offer monthly and annual billing options, with discounts for annual subscriptions.
+              You can upgrade to a premium plan by visiting your account settings and selecting &quot;Upgrade Plan.&quot; We offer monthly and annual billing options, with discounts for annual subscriptions.
             </p>
           </div>
         </div>
