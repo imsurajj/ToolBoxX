@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import Footer from "@/components/Footer";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { MainContentWrapper } from "@/components/MainContentWrapper";
+import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -51,6 +52,7 @@ export default function RootLayout({
             </div>
           </FileProvider>
           <Toaster />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
