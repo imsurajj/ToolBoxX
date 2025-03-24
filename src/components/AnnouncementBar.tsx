@@ -50,10 +50,10 @@ export const AnnouncementBar = () => {
           </div>
           
           <div className="container mx-auto px-4 h-full flex items-center justify-center text-center relative z-10">
-            <div className="flex items-center space-x-2 text-sm font-medium">
+            <div className="flex items-center space-x-2 text-sm font-medium md:text-base">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>
-                New file compression features now available!{' '}
+                New Features Now Available!  {' '}
                 <Link href="/features" className="underline underline-offset-2 font-semibold inline-flex items-center">
                   Learn more <ArrowRight className="h-3 w-3 ml-0.5" />
                 </Link>
